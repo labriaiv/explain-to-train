@@ -19,7 +19,8 @@ def main():
 
     
     args = load_config()
-    model = TimeSformer(img_size=224, num_classes=args.num_classes, num_frames=8, attention_type='divided_space_time', pretrained=True)
+    model = TimeSformer(img_size=224, num_classes=args.num_classes, num_frames=8,\
+     attention_type='divided_space_time', pretrained=True,pretrained_model=os.path.join(args.root_dir,'pretrained/TimeSformer_divST_8x32_224_K600.pyth'))
     model = model.to(device)
 
     # If you want to only run the test
