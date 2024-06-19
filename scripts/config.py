@@ -21,6 +21,7 @@ def load_config():
     parser.add_argument('--temporal_shift', type=int, default=30)
 
     parser.add_argument('--num_classes', type=int, default=50) # Update based on the number of classes 
+    parser.add_argument('--threshold', type=int, default=-0.5) # Update for cropping of input frames with ET
     parser.add_argument('--root_dir', default='./explain-to-train') #Add the correct root path
     parser.add_argument('--run_mode', type=str, default='test') # Use train for training
 

@@ -27,12 +27,12 @@ def main():
     checkpoint_path = os.path.join(*[args.root_dir,'runs', 'trained_weights_UCF50.pt'])
     # To only test
     if args.run_mode == 'test':
-        et_test = ET(threshold=-0.5, model=model, device=device)
+        et_test = ET(threshold=args.threshold, model=model, device=device)
         et_test.load_checkpoint(checkpoint_path)
         et_test.test()
     else:
         # To train
-        et_train = ET(threshold=-0.5, model=model, device=device)
+        et_train = ET(threshold=args.threshold, model=model, device=device)
         et_train.train()
 
 if __name__ == '__main__':

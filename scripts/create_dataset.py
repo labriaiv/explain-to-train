@@ -33,7 +33,6 @@ class createDataset(Dataset):
         self.min_frames = min_frames
 
         self.classes_file = os.path.join(*[self.root_dir, 'data', 'classInd.txt'])
-        self.videos_dir = args.video_dir
         if split in ('train', 'val'):
             labels_file = os.path.join(*[self.root_dir, 'data', 'trainlist.txt'])
         else:
@@ -105,11 +104,10 @@ def get_dataset():
 
     train_set_size = len(train_set)
     val_set_size = len(val_set)
-    test_set_size = len(val_set)
+    test_set_size = len(test_set)
     print("Train Size: ", train_set_size, " Val Size : ", val_set_size, " Test Size: ", test_set_size)
 
     df_val = pd.DataFrame({'VIDEO_PATH':val_set.video_names, 'LABELS':val_set.labels})
-
     for idx in range(val_set_size):
         flag, slices = val_set.test_frames(val_set.video_names[idx])
         if flag == -1:
@@ -117,9 +115,7 @@ def get_dataset():
     df_val.to_csv(os.path.join(*[args.root_dir, 'data','val_set.csv']), index=False)
     print('VAL Completed', len(df_val))
 
-    test_set_size = len(test_set)
     df_test = pd.DataFrame({'VIDEO_PATH':test_set.video_names, 'LABELS':test_set.labels})
-
     for idx in range(test_set_size):
         flag, slices = test_set.test_frames(test_set.video_names[idx])
         if flag == -1:
@@ -127,9 +123,7 @@ def get_dataset():
     df_test.to_csv(os.path.join(*[args.root_dir, 'data','test_set.csv']), index=False)
     print('TEST Completed', len(df_test))
 
-    train_set_size = len(train_set)
     df_train = pd.DataFrame({'VIDEO_PATH':train_set.video_names, 'LABELS':train_set.labels})
-
     for idx in range(train_set_size):
         flag, slices = train_set.test_frames(train_set.video_names[idx])
         if flag == -1:

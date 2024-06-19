@@ -5,6 +5,11 @@ import torch.nn.functional as F
 from fem_vit import FEM
 
 class DividedAttentionRollout():
+  '''
+  This class is used to combine the divided space and time attentions computed by the
+  TimeSformer model. The functions have been adapted for the Rollout FEM from: 
+  https://github.com/yiyixuxu/TimeSformer-rolled-attention
+  '''
   def __init__(self, model, **kwargs):
     self.model = model
     self.hooks = []
