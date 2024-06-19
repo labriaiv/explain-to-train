@@ -19,8 +19,8 @@ pip install -r requirements.txt
 
 You may directly download the dataset from the original website and decompress it in the root directory of the project with the following code:
 ```
-!wget --no-check-certificate "https://www.crcv.ucf.edu/data/UCF50.rar"
-!unrar e UCF50.rar UCF50
+wget --no-check-certificate "https://www.crcv.ucf.edu/data/UCF50.rar"
+unrar e UCF50.rar UCF50
 
 ```
 [UCF50](https://www.crcv.ucf.edu/data/UCF50.php) has total 6676 videos from 50 actions. Videos have various time lengths (frames) and different 2d image size; the shortest is 28 frames. 
@@ -33,7 +33,17 @@ Run the following script to create the corresponding `csv` files in the `data` f
 ```
 python scripts/create_dataset.py
 ```
-### 3. Inference
+
+### 3. Download pretrained model
+
+All the video transformers have an input resolution of 8×224 × 224 and are pre-trained on the Kinetics-600 dataset before fine-tuning. 
+To dowload the pre-trained weights use the following command
+```
+wget https://www.dropbox.com/s/4h2qt41m2z3aqrb/TimeSformer_divST_8x32_224_K600.pyth -O pretrained/TimeSformer_divST_8x32_224_K600.pyth
+```
+
+
+### 4. Inference
 
 To run the inference you will have to change the `run_mode` argument in the `config` file. It is set to `test` by default which makes the code run in the inference mode. 
 
@@ -45,7 +55,7 @@ The weights are in the `runs` folder and to get run the inference use the follow
 python scripts/main.py
 ```
 
-### 4. Training
+### 5. Training
 
 Change the `run_mode` argument in the `config` file to `train`. The parameters used during training as reported in our work are the values set for the arguments. You can change the arguments like `epochs`, `lr`, `momentum` etc. to achieve desired results.
 
