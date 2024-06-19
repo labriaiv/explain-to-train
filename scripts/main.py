@@ -32,7 +32,7 @@ def main():
     else:
         # To train
         et_train = ET(threshold=-0.5, model=model, device=device)
-        et_test.train()
+        et_train.train()
 
 if __name__ == '__main__':
     main()
