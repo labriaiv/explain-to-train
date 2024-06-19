@@ -144,11 +144,6 @@ class ET:
             total = 0
             for _, (data, labels) in enumerate(self.test_loader):
                 data, labels = data.to(self.device), labels.to(self.device)
-                if data.shape[0]>16:
-                    perm = torch.randperm(data.size(0))
-                    indexes = perm[:16]
-                    data = data[indexes]
-                    labels = labels[indexes]
                 for data_img in data:
                     data_img = torch.unsqueeze(data_img, dim=0).to(self.device)
                     masks = self.rollout(data_img).detach().cpu().numpy()
