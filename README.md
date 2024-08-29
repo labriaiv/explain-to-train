@@ -81,4 +81,4 @@ To cite the model you may use
 }
 ```
 
-The final version of the paper and the relevant reference for cititing our work will be available soon. 
+The final version of the paper and the relevant reference for citing our work will be available soon. 
