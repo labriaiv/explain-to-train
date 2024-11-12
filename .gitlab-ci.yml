@@ -1,0 +1,11 @@
+image: alpine
+
+pages:
+  script:
+    - mkdir .public
+    - cp -r * .public/
+  artifacts:
+    paths:
+      - .public
+  only:
+    - main 
