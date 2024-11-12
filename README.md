@@ -1,6 +1,20 @@
-# ET: EXPLAIN TO TRAIN: LEVERAGING EXPLANATIONS TO ENHANCE THE TRAINING OF A MULTIMODAL TRANSFORMER
+# ET: Explain To Train: Leveraging Explanation to Ehance the Training of a Multimodal Transformer
+<p align="center">
+  <img src="images/video_training.png?ref_type=heads" alt="ET for videos" width="100%" />  
+   <br>
+  <em>Figure 1: The ET framwork to extract the attention weights from a Video transformer using FEM explanation method for each input frame and use it to select the salient region of eacg frame for training the model.</em>
+</p>
 
-This is an official GitHub repository for the PyTorch implementation of ET: EXPLAIN TO TRAIN from our paper ["ET: EXPLAIN TO TRAIN: LEVERAGING EXPLANATIONS TO ENHANCE THE TRAINING OF A MULTIMODAL TRANSFORMER", ICIP, 2024]().
+### Description
+This is an official GitHub repository for the PyTorch implementation of ET: EXPLAIN TO TRAIN from our paper ["ET: EXPLAIN TO TRAIN: LEVERAGING EXPLANATIONS TO ENHANCE THE TRAINING OF A MULTIMODAL TRANSFORMER", ICIP, 2024](https://ieeexplore.ieee.org/document/10647286). 
+
+Our work is a novel framework to use explanations for the training of a DNN model by guiding the network to focus only on the salient regions of the input during training epochs. 
+
+<p align="center">
+  <img src="images/multimodal_training.png?ref_type=heads" alt="ET for videos" width="80%" />  
+   <br>
+  <em>Figure 1: ET for a) Video branch b) Signal branch to retain salient input regions for the Multimodal transformer trained using a late fusion strategy and a combined loss for the two branches</em>
+</p>
 
 ### Installation
 Install the following packages:
@@ -61,24 +75,23 @@ Change the `run_mode` argument in the `config` file to `train`. The parameters u
 
 For training you can execute the `main.py` once again.
 
+### Citation
+
+If you use this paper, please cite it as follows:
+
+```BibTex
+@inproceedings{ayyar2024explain,
+  title={ET: Explain to Train: Leveraging Explanations to Enhance the Training of A Multimodal Transformer},
+  author={Ayyar, Meghna P and Benois-Pineau, Jenny and Zemmari, Akka},
+  booktitle={2024 IEEE International Conference on Image Processing (ICIP)},
+  pages={235--241},
+  year={2024},
+  organization={IEEE}
+}
+```
 # Acknowledgements
 
 The current repo uses the [TimeSformer](https://github.com/facebookresearch/TimeSformer/tree/main) model from Facebook research.
 For the UCF50 data the following sources have been used
 - Dataset: [UCF50](https://www.crcv.ucf.edu/data/UCF50.php)
 - Labels: [Github repo](https://github.com/temur-kh/video-classification-cv/tree/master)
-
-To cite the model you may use
-```BibTex
-@inproceedings{bertasius2021space,
-  title={Is space-time attention all you need for video understanding?},
-  author={Bertasius, Gedas and Wang, Heng and Torresani, Lorenzo},
-  booktitle={ICML},
-  volume={2},
-  number={3},
-  pages={4},
-  year={2021}
-}
-```
-
-The final version of the paper and the relevant reference for citing our work will be available soon. 
