@@ -1,6 +1,6 @@
 # ET: Explain To Train: Leveraging Explanation to Ehance the Training of a Multimodal Transformer
 <p align="center">
-  <img src="images/video_training.png?ref_type=heads" alt="ET for videos" width="100%" />  
+  <img src="images/video_training.png?ref_type=heads" alt="ET for videos" width="70%" />  
    <br>
   <em>Figure 1: The ET framwork to extract the attention weights from a Video transformer using FEM explanation method for each input frame and use it to select the salient region of eacg frame for training the model.</em>
 </p>
@@ -11,7 +11,7 @@ This is an official GitHub repository for the PyTorch implementation of ET: EXPL
 Our work is a novel framework to use explanations for the training of a DNN model by guiding the network to focus only on the salient regions of the input during training epochs. 
 
 <p align="center">
-  <img src="images/multimodal_training.png?ref_type=heads" alt="ET for videos" width="80%" />  
+  <img src="images/multimodal_training.png?ref_type=heads" alt="ET for videos" width="60%" />  
    <br>
   <em>Figure 1: ET for a) Video branch b) Signal branch to retain salient input regions for the Multimodal transformer trained using a late fusion strategy and a combined loss for the two branches</em>
 </p>
